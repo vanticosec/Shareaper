@@ -157,7 +157,7 @@ class SmbSession:
         shares: list[ShareInfo] = []
         for entry in self._conn.listShares():
             name = str(entry["shi1_netname"]).rstrip("\x00")
-            remark = str(entry.get("shi1_remark", "")).rstrip("\x00")
+            remark = str(entry["shi1_remark"]).rstrip("\x00")
             stype = int(entry["shi1_type"]) & 0x0F
             shares.append(ShareInfo(
                 name=name, remark=remark,
